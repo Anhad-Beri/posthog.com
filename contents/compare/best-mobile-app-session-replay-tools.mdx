@@ -21,7 +21,7 @@ import { ProductComparisonTable } from 'components/ProductComparisonTable'
 
 There are plenty of [session replay tools](/compare/best-session-replay-tools) out there, but not all of them support mobile, and those that do vary significantly in depth, platform support, and what they capture alongside replays.
 
-This guide covers the seven best mobile session replay tools: what they do better, which frameworks they cover (iOS, Android, Flutter, React Native...), where they fall short, and who they're actually for.
+This guide covers the seven best mobile session replay tools: what they do well, which frameworks they cover (iOS, Android, Flutter, React Native...), where they fall short, and who they're actually for.
 
 <details>
 <summary>What are the best mobile session replay tools? The short version</summary>
@@ -33,8 +33,8 @@ This guide covers the seven best mobile session replay tools: what they do bette
 | **UXCam** | Android, iOS, React Native, Flutter | None (14-day trial) | Mobile-first product teams |
 | **Microsoft Clarity** | Android, iOS, React Native, Flutter | Free, up to 100,000 sessions per project a day | Free replays and heatmaps |
 | **Fullstory** | Android, iOS, React Native, Flutter | None for mobile apps | Enterprise behavioral analytics |
-| **Contentsquare** | Android, iOS, React Native, Flutter, Capacitor, Cordova | Free plan, but mobile coverage isn't stated | Large enterprises |
-| **Smartlook** | Android, iOS, React Native, Flutter, Unity | Existing customers only | Nobody new: it closes in September 2027 |
+| **Contentsquare** | Android, iOS, React Native, Flutter, Capacitor | Free plan, but mobile coverage isn't stated | Large enterprises |
+| **Smartlook** | Android, iOS, React Native, Flutter, Unity, Cordova, Ionic, Xamarin, HarmonyOS | Existing customers only | Nobody new: it closes in September 2027 |
 
 **PostHog** is the pick if you want mobile replays tied to product analytics, feature flags, and error tracking, with 2,500 mobile recordings free every month. **LogRocket** goes deepest on debugging, and **UXCam** is built for mobile-first product teams. **Microsoft Clarity** is the free option. **Fullstory** and **Contentsquare** suit larger companies with a budget. **Smartlook** is closing, so it only matters if you're already a customer.
 
@@ -107,7 +107,7 @@ It's designed for product-minded engineers, founders, growth teams, and product 
 
 ### How much does PostHog cost?
 
-PostHog has [transparent pricing](/pricing) based on usage. It's free to get started and completely free for the first 2,500 mobile and 5,000 web recordings per month. 
+PostHog has [transparent pricing](/pricing) based on usage. It's free for the first 2,500 mobile and 5,000 web recordings per month. 
 
 After this, pricing starts at $0.01 per mobile recording, and recordings cost progressively less the more you use, down to $0.003. PostHog is also one of the few tools on this list that publishes its price for mobile replay.
 
@@ -115,7 +115,7 @@ Companies eligible for [PostHog for Startups](/startups) also get $50k in additi
 
 > #### Bottom line
 >
-> PostHog is the best choice for teams who want mobile session replay connected to a complete suite of developer products – [AI observability](/docs/ai-observability) if you're building AI products, [feature flags](/feature-flags), [error tracking](/error-tracking), [experiments](/experiments), [surveys](/surveys), and more. It is especially worth it for startups and scaleups thanks to its generous free tier and powerful offerings.
+> PostHog is the best choice for teams who want mobile session replay connected to a complete suite of developer products – [AI observability](/docs/ai-observability) if you're building AI products, [feature flags](/feature-flags), [error tracking](/error-tracking), [experiments](/experiments), [surveys](/surveys), and more. It is especially worth it for startups and scaleups thanks to its generous free tier.
 
 <WizardCTA
     title="Add PostHog to your mobile app with one command"
@@ -153,7 +153,11 @@ Companies eligible for [PostHog for Startups](/startups) also get $50k in additi
         'session_replay.features.conditional_recording',
         'session_replay.features.privacy_masking',
         'heatmaps',
-        'heatmaps.features.scrollmaps',
+        {
+            label: 'Scrollmaps',
+            description: 'Visualize how far users scroll in your app',
+            values: [false],
+        },
         'heatmaps.features.rage_clicks',
         'heatmaps.features.rage_taps',
         {
@@ -171,11 +175,11 @@ Companies eligible for [PostHog for Startups](/startups) also get $50k in additi
 
 ### How much does LogRocket cost?
 
-[LogRocket's](/compare/best-logrocket-alternatives) free tier includes 1,000 sessions/month with 1 month data retention.
+[LogRocket's](/compare/best-logrocket-alternatives) free tier includes 1,000 sessions/month.
 
 Its **Core** plan starts at $83/month for 10k sessions, billed annually. It includes session replay, product analytics, and error tracking for those sessions, but excludes Galileo AI.
 
-The **Pro** plan starts at $292/month for 10k sessions, billed annually, and adds Galileo AI. **Enterprise** has custom pricing. Paid plans have a 14-day free trial. LogRocket only publishes annual prices. It does not show the month-to-month price, which costs more.
+The **Pro** plan starts at $292/month for 10k sessions, billed annually, and adds Galileo AI. **Enterprise** has custom pricing. Paid plans have a 14-day free trial. LogRocket only publishes annual prices, and month-to-month billing costs more.
 
 > #### Bottom line
 >
@@ -219,7 +223,11 @@ It's designed to provide deep insights into user behavior, helping product manag
             description: 'AI-generated summaries of session recordings',
             values: [true],
         },
-        'session_replay.features.conditional_recording',
+        {
+            label: 'Conditional recording',
+            description: 'Only capture the sessions you want based on conditions',
+            values: [true],
+        },
         'session_replay.features.privacy_masking',
         'heatmaps',
         'heatmaps.features.scrollmaps',
@@ -240,7 +248,7 @@ UXCam's pricing page no longer lists a free plan. It offers a 14-day free trial 
 
 > #### Bottom line
 >
-> UXCam is ideal for product managers who need in-depth insights into user behavior. Despite opaque pricing, its ease of use and actionable insights make it a valuable tool.
+> UXCam is ideal for product managers who need in-depth insights into user behavior. Despite opaque pricing, its ease of use makes it a valuable tool.
 
 ## 4. Microsoft Clarity
 
@@ -275,7 +283,11 @@ It includes most of the session replay features you would expect, but doesn't su
         'session_replay.features.conditional_recording',
         'session_replay.features.privacy_masking',
         'heatmaps',
-        'heatmaps.features.scrollmaps',
+        {
+            label: 'Scrollmaps',
+            description: 'Visualize how far users scroll in your app',
+            values: [false],
+        },
         'heatmaps.features.rage_clicks',
         {
             label: 'Rage taps',
@@ -311,7 +323,7 @@ The trade-off is worth understanding before you adopt it: Clarity is free becaus
 
 ### What is Fullstory?
 
-[Fullstory](/compare/posthog-vs-fullstory) describes itself as a behavioral data company, which is code for session replay and [mobile app analytics](/compare/best-mobile-app-analytics-tools), with a side of product analytics.
+[Fullstory](/compare/posthog-vs-fullstory) describes itself as an intelligent digital experience company, which is code for session replay and [mobile app analytics](/compare/best-mobile-app-analytics-tools), with a side of product analytics.
 
 It uses autocapture, which it calls Fullcapture, to record everything retroactively, and StoryAI to generate session summaries and surface behavioral opportunities automatically.
 
@@ -356,11 +368,11 @@ It uses autocapture, which it calls Fullcapture, to record everything retroactiv
 
 ### How much does Fullstory cost?
 
-[Fullstory's](/compare/best-fullstory-alternatives) free plan (FullstoryFree) includes 30,000 sessions/month with 12 months of data retention, but it doesn't include Fullstory for Mobile Apps. Recording a mobile app needs a paid plan, and paid plans aren't published publicly and require contacting sales.
+[Fullstory's](/compare/best-fullstory-alternatives) free plan (FullstoryFree) includes 30,000 sessions/month with 12 months of data retention, but it doesn't include Fullstory for Mobile Apps. Recording a mobile app needs a paid plan, and paid plan prices aren't public, so you need to contact sales.
 
 > #### Bottom line
 >
-> For a complete behavioral analytics suite, Fullstory is a solid choice. Users wanting more features, like error tracking or A/B testing should switch to other choices.
+> For a complete behavioral analytics suite, Fullstory is a solid choice. Users wanting more features, like error tracking or A/B testing, should switch to other choices.
 
 ## 6. Contentsquare
 
@@ -374,7 +386,7 @@ It uses autocapture, which it calls Fullcapture, to record everything retroactiv
 
 [Contentsquare](/compare/best-contentsquare-alternatives) is a digital experience analytics platform that combines heatmaps, customer journey analysis, frustration scoring, session replay, and AI-powered insights to help find and fix issues and friction points. 
 
-It acquired [Hotjar](/compare/posthog-vs-hotjar) in 2021 and [Heap](/compare/posthog-vs-heap) in 2023, making it one of the largest DX platforms in the market. It's built for large organizations that need to understand and optimize user behavior at scale across web and mobile.
+It acquired [Hotjar](/compare/posthog-vs-hotjar) in 2021 and [Heap](/compare/posthog-vs-heap) in 2023, making it one of the largest digital experience platforms in the market. It's built for large organizations that need to understand and optimize user behavior at scale across web and mobile.
 
 ### What does Contentsquare include?
 
@@ -386,12 +398,16 @@ It acquired [Hotjar](/compare/posthog-vs-hotjar) in 2021 and [Heap](/compare/pos
             path: 'session_replay.platform_support',
             label: 'Supported platforms',
             description: 'Mobile platforms where session replay is available',
-            values: ['Android, iOS, React Native, Flutter, Capacitor, Cordova'],
+            values: ['Android, iOS, React Native, Flutter, Capacitor'],
         },
         'session_replay.analysis.features.console_logs',
         'session_replay.analysis.features.network_monitor',
         'session_replay.targeting.features.filter_by_user_or_event',
-        'session_replay.features.ai_summaries',
+        {
+            label: 'AI summaries',
+            description: 'AI-generated summaries of session recordings',
+            values: [true],
+        },
         'session_replay.features.conditional_recording',
         {
             label: 'Privacy masking for sensitive content',
@@ -401,7 +417,11 @@ It acquired [Hotjar](/compare/posthog-vs-hotjar) in 2021 and [Heap](/compare/pos
         'heatmaps',
         'heatmaps.features.scrollmaps',
         'heatmaps.features.rage_clicks',
-        'heatmaps.features.rage_taps',
+        {
+            label: 'Rage taps',
+            description: 'Detect repeated taps on the same area',
+            values: [true],
+        },
         'heatmaps.features.dead_taps',
         'session_replay.features.crash_reports',
         'experiments',
@@ -413,7 +433,7 @@ It acquired [Hotjar](/compare/posthog-vs-hotjar) in 2021 and [Heap](/compare/pos
 
 ### How much does Contentsquare cost?
 
-Contentsquare offers a free plan that includes 200,000 monthly sessions, replays, heatmaps, funnels, error monitoring, and surveys. Only 5% of sessions are recorded on their free plan though (a max of 10k per month) with 1 month retention and limited features (like filters). 
+Contentsquare offers a free plan that includes 200,000 monthly sessions, replays, heatmaps, funnels, error monitoring, and surveys. Only 5% of sessions are recorded on its free plan though (a max of 10,000 per month) with 1 month retention and limited features (like filters). 
 
 The Growth plan starts from $39 a month on yearly billing, for 7,000 monthly sessions with 13 months of data access, and adds zone-based heatmaps, journey analysis, impact quantification, and Sense AI. 
 
@@ -453,13 +473,16 @@ Wireframe mode is a standout feature for privacy-sensitive apps, replacing UI el
             path: 'session_replay.platform_support',
             label: 'Supported platforms',
             description: 'Mobile platforms where session replay is available',
-            values: ['iOS, Android, React Native, Flutter, Unity, Cordova, Ionic, Xamarin, Harmony OS'],
+            values: ['iOS, Android, React Native, Flutter, Unity, Cordova, Ionic, Xamarin, HarmonyOS'],
         },
         'session_replay.analysis.features.console_logs',
         'session_replay.analysis.features.network_monitor',
         'session_replay.targeting.features.filter_by_user_or_event',
-        'session_replay.features.ai_summaries',
-        'session_replay.features.conditional_recording',
+        {
+            label: 'AI summaries',
+            description: 'AI-generated summaries of session recordings',
+            values: [false],
+        },
         'session_replay.features.privacy_masking',
         'heatmaps',
         'heatmaps.features.scrollmaps',
@@ -552,8 +575,8 @@ The key things to evaluate when choosing a mobile session replay tool:
 - **Platform support:** Does it support your stack? Not all tools support all frameworks.
 - **What's captured alongside replay:** Crash reports, console logs, network requests, and performance data add debugging context that replay alone can't provide.
 - **Heatmaps:** Touch, gesture, and scroll heatmaps help you understand aggregate behavior across users, not just individual sessions.
-- **Privacy controls:** Mobile apps often handle sensitive data. Look for configurable masking, PII detection, and compliance with GDPR and CCPA.
-- **Integration with analytics:** Replay is most powerful when connected to funnels, retention, and event data so you can jump from a metric to the sessions behind it.
+- **Privacy controls:** Mobile apps often handle sensitive data. Look for [configurable masking](/docs/session-replay/privacy), PII detection, and compliance with GDPR and CCPA.
+- **Integration with analytics:** Replay is most powerful when connected to [funnels](/docs/product-analytics/funnels), retention, and event data so you can jump from a metric to the sessions behind it.
 - **Pricing model:** Most tools price by session volume. Check whether mobile replays are counted separately from web replays.
 
 </details>
@@ -620,7 +643,7 @@ All seven on this list have SDKs for both, alongside native iOS and Android. Two
 - **PostHog**: [Console logs](/docs/session-replay/console-log-recording) and [network requests](/docs/session-replay/network-recording) on iOS, Android, and React Native.
 - **LogRocket**: Application logs and network requests on iOS and Android.
 - **Fullstory**: Both, through its mobile SDKs.
-- **UXCam**: App logs, plus network requests in its native iOS and Android SDKs since November 2026.
+- **UXCam**: App logs, plus network requests in its native iOS and Android SDKs.
 - **Microsoft Clarity**: Neither.
 
 Contentsquare's mobile replay docs don't mention either.
@@ -633,7 +656,7 @@ Contentsquare's mobile replay docs don't mention either.
 - **PostHog**: [Error tracking](/error-tracking) captures native crashes on iOS and Android, with the replay attached.
 - **LogRocket**: Crash reports for iOS and Android.
 - **UXCam**: Crash analytics with stack traces.
-- **Fullstory**: Automatic on Android and Flutter, with extra setup on iOS.
+- **Fullstory**: Automatic on Android, with extra setup on iOS and Flutter.
 - **Contentsquare**: Crash analysis for apps, on its higher plans.
 - **Microsoft Clarity**: An application errors metric, on Android only.
 
@@ -651,7 +674,7 @@ Contentsquare's mobile replay docs don't mention either.
 
 - **PostHog**: [Replay Vision](/replay-vision) runs AI scanners across recordings, and [the MCP](/mcp) lets a coding agent work with them.
 - **LogRocket**: Galileo AI summarizes sessions on the Pro and Enterprise plans, and paid plans include MCP access.
-- **UXCam**: Tara, its AI analyst, adds summaries to replays, and it launched an MCP server in September 2026.
+- **UXCam**: Tara, its AI analyst, adds summaries to replays, and it launched its analytics MCP server in September 2026.
 - **Fullstory**: StoryAI session summaries on the Advanced and Enterprise plans.
 - **Microsoft Clarity**: Copilot summaries for app recordings.
 - **Contentsquare**: Sense AI, from the Growth plan.
