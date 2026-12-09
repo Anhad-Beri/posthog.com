@@ -34,7 +34,7 @@ This guide covers the seven best mobile session replay tools: what they do well,
 | **Microsoft Clarity** | Android, iOS, React Native, Flutter | Free, up to 100,000 sessions per project a day | Free replays and heatmaps |
 | **Fullstory** | Android, iOS, React Native, Flutter | None for mobile apps | Enterprise behavioral analytics |
 | **Contentsquare** | Android, iOS, React Native, Flutter, Capacitor | Free plan, but mobile coverage isn't stated | Large enterprises |
-| **Smartlook** | Android, iOS, React Native, Flutter, Unity, Cordova, Ionic, Xamarin, HarmonyOS | Existing customers only | Nobody new: it closes in September 2027 |
+| **Smartlook** | Android, iOS, React Native, Flutter, Unity, Cordova, Ionic, Xamarin | Existing customers only | Nobody new: it closes in September 2027 |
 
 **PostHog** is the pick if you want mobile replays tied to product analytics, feature flags, and error tracking, with 2,500 mobile recordings free every month. **LogRocket** goes deepest on debugging, and **UXCam** is built for mobile-first product teams. **Microsoft Clarity** is the free option. **Fullstory** and **Contentsquare** suit larger companies with a budget. **Smartlook** is closing, so it only matters if you're already a customer.
 
@@ -75,23 +75,23 @@ It's designed for product-minded engineers, founders, growth teams, and product 
         {
             label: 'Heatmaps',
             description: 'Visualize where users tap in your app',
-            values: [false],
+            values: ['Web only'],
         },
         {
             label: 'Scrollmaps',
             description: 'Visualize how far users scroll in your app',
-            values: [false],
+            values: ['Web only'],
         },
         'heatmaps.features.rage_clicks',
         {
             label: 'Rage taps',
             description: 'Detect repeated taps on the same area',
-            values: ['iOS only'],
+            values: ['iOS and Android'],
         },
         {
             label: 'Dead taps',
             description: 'Detect taps that get no response',
-            values: [false],
+            values: ['Android'],
         },
         {
             label: 'Crash reports',
@@ -115,7 +115,7 @@ Companies eligible for [PostHog for Startups](/startups) also get $50k in additi
 
 > #### Bottom line
 >
-> PostHog is the best choice for teams who want mobile session replay connected to a complete suite of developer products – [AI observability](/docs/ai-observability) if you're building AI products, [feature flags](/feature-flags), [error tracking](/error-tracking), [experiments](/experiments), [surveys](/surveys), and more. It is especially worth it for startups and scaleups thanks to its generous free tier.
+> PostHog is the best choice for teams who want mobile session replay connected to a complete suite of developer products – [AI observability](/ai-observability) if you're building AI products, [feature flags](/feature-flags), [error tracking](/error-tracking), [experiments](/experiments), [surveys](/surveys), and more. It is especially worth it for startups and scaleups thanks to its generous free tier.
 
 <WizardCTA
     title="Add PostHog to your mobile app with one command"
@@ -195,7 +195,7 @@ The **Pro** plan starts at $292/month for 10k sessions, billed annually, and add
 
 ### What is UXCam?
 
-[UXCam](/compare/best-uxcam-alternatives) is a platform built primarily for mobile apps (it added web analytics in March 2025). It includes a full-suite of analytics features as well as session replays, heatmaps, crash analytics, and an integrated AI analyst called Tara.
+[UXCam](/compare/best-uxcam-alternatives) is a platform built primarily for mobile apps (it added web analytics in March 2025). It includes a full suite of analytics features as well as session replays, heatmaps, crash analytics, and an integrated AI analyst called Tara.
 
 It's designed to provide deep insights into user behavior, helping product managers understand how users interact with their apps.
 
@@ -262,7 +262,7 @@ UXCam's pricing page no longer lists a free plan. It offers a 14-day free trial 
 
 [Microsoft Clarity](/blog/best-microsoft-clarity-alternatives) is a 100% free session replay tool that supports most replay features and heatmaps. It integrates with [Google Analytics 4](/compare/posthog-vs-ga4), so you can view your GA data in Clarity.
 
-It includes most of the session replay features you would expect, but doesn't support any additional features that some of the other choices on this list do, like debug logs or network requests. Its application errors metric also isn't supported on iOS apps.
+It doesn't capture debug logs or network requests like some other tools on this list. Its application errors metric also isn't supported on iOS apps.
 
 ### What does Microsoft Clarity include?
 
@@ -279,7 +279,11 @@ It includes most of the session replay features you would expect, but doesn't su
         'session_replay.analysis.features.console_logs',
         'session_replay.analysis.features.network_monitor',
         'session_replay.targeting.features.filter_by_user_or_event',
-        'session_replay.features.ai_summaries',
+        {
+            label: 'AI summaries',
+            description: 'AI-generated summaries of session recordings',
+            values: [false],
+        },
         'session_replay.features.conditional_recording',
         'session_replay.features.privacy_masking',
         'heatmaps',
@@ -368,11 +372,11 @@ It uses autocapture, which it calls Fullcapture, to record everything retroactiv
 
 ### How much does Fullstory cost?
 
-[Fullstory's](/compare/best-fullstory-alternatives) free plan (FullstoryFree) includes 30,000 sessions/month with 12 months of data retention, but it doesn't include Fullstory for Mobile Apps. Recording a mobile app needs a paid plan, and paid plan prices aren't public, so you need to contact sales.
+Fullstory's free plan (FullstoryFree) includes 30,000 sessions/month with 12 months of data retention, but it doesn't include Fullstory for Mobile Apps. Recording a mobile app needs a paid plan, and paid plan prices aren't public, so you need to contact sales.
 
 > #### Bottom line
 >
-> For a complete behavioral analytics suite, Fullstory is a solid choice. Users wanting more features, like error tracking or A/B testing, should switch to other choices.
+> For a complete behavioral analytics suite, Fullstory is a solid choice. Teams that want error tracking or [A/B testing](/experiments) should look elsewhere.
 
 ## 6. Contentsquare
 
@@ -453,11 +457,11 @@ Worth noting: Product Analytics is a separate product with its own plans, and th
 
 ![Smartlook](https://res.cloudinary.com/dmukukwp6/image/upload/v1722526687/posthog.com/contents/smartlook-mobile.webp)
 
-> 💡 **Good to know:** Smartlook is shutting down. It stopped selling new subscriptions on May 31, 2026, and stopped renewals and expansions on August 31, 2026. All paid subscriptions end by August 31, 2027, and the platform closes on September 30, 2027. After a paid subscription ends, existing customers can use the Free plan until the platform closes. Its notice points customers to Digital Experience Analytics in Splunk Observability Cloud, and says historical data won't be migrated. See [Smartlook's end-of-sale notice](https://www.smartlook.com/) for details.
+> 💡 **Good to know:** Smartlook is shutting down. It stopped selling new subscriptions on May 31, 2026 and stopped renewals and expansions on August 31, 2026. All paid subscriptions end by August 31, 2027 and the platform closes on September 30, 2027. After a paid subscription ends, existing customers can use the Free plan until the platform closes. It points customers to Digital Experience Analytics in Splunk Observability Cloud and says historical data won't be migrated.
 
 ### What is Smartlook?
 
-Smartlook combines session replays, product analytics, and crash reports to help teams understand user experience across both web and mobile. 
+[Smartlook](/compare/smartlook-alternatives) combines session replays, product analytics, and crash reports to help teams understand user experience across both web and mobile. 
 
 It supports the broadest range of mobile SDKs on this list, making it one of the few tools that works for game developers as well as traditional app teams. 
 
@@ -473,7 +477,7 @@ Wireframe mode is a standout feature for privacy-sensitive apps, replacing UI el
             path: 'session_replay.platform_support',
             label: 'Supported platforms',
             description: 'Mobile platforms where session replay is available',
-            values: ['iOS, Android, React Native, Flutter, Unity, Cordova, Ionic, Xamarin, HarmonyOS'],
+            values: ['iOS, Android, React Native, Flutter, Unity, Cordova, Ionic, Xamarin'],
         },
         'session_replay.analysis.features.console_logs',
         'session_replay.analysis.features.network_monitor',
@@ -499,11 +503,11 @@ Wireframe mode is a standout feature for privacy-sensitive apps, replacing UI el
 
 ### How much does Smartlook cost?
 
-Smartlook no longer sells paid plans. It stopped new subscriptions on May 31, 2026, and renewals on August 31, 2026. Existing customers can use the Free plan, within its limits, until the platform closes on September 30, 2027.
+Smartlook no longer sells paid plans. Existing customers can use the Free plan, within its limits, until the platform closes on September 30, 2027.
 
 > #### Bottom line
 >
-> Smartlook's broad SDK support makes it a strong fit for game developers and teams building on less common frameworks like Unity or Xamarin. For standard iOS/Android teams, the retroactive event tracking and cross-platform journey tracking are the standout features. However, Smartlook no longer sells paid plans and closes on September 30, 2027, so it's only an option for existing customers.
+> Smartlook's broad SDK support made it a fit for game developers and teams building on less common frameworks like Unity or Xamarin. But it no longer sells paid plans and closes on September 30, 2027, so it's only an option for existing customers.
 
 ## Other mobile session replay tools worth knowing
 
@@ -521,7 +525,7 @@ Smartlook no longer sells paid plans. It stopped new subscriptions on May 31, 20
 - Want something completely free with a high session limit? **Microsoft Clarity**.
 - Want enterprise-grade replay across web and mobile, and have budget for a paid plan? **Fullstory**.
 - Large enterprise needing zone-based heatmaps and impact quantification? **Contentsquare**.
-- Need replay across web and mobile with retroactive event tracking – or building on Unity or Xamarin? **Smartlook**, if you're already a customer – it closes on September 30, 2027.
+- Already a Smartlook customer? You can keep using it until it closes on September 30, 2027.
 
 ## Is PostHog right for you?
 
@@ -532,7 +536,7 @@ We're biased, obviously, but PostHog is the best choice for mobile session repla
 - You want replay connected to analytics, feature flags, error tracking, and more in one platform
 - You want your coding agent to work with your replays and errors through [the MCP](/mcp)
 - You value open source and transparent pricing
-- You want to try before you buy – 2,500 mobile replays free every month, no credit card required
+- You want to try before you buy – 2,500 mobile replays free every month
 
 It's completely free to get started – no credit card required. Our [setup wizard](/docs/ai-engineering/ai-wizard) handles configuration in minutes, or you can check out our [docs](/docs/session-replay/mobile) to do it yourself.
 
@@ -576,7 +580,7 @@ The key things to evaluate when choosing a mobile session replay tool:
 - **What's captured alongside replay:** Crash reports, console logs, network requests, and performance data add debugging context that replay alone can't provide.
 - **Heatmaps:** Touch, gesture, and scroll heatmaps help you understand aggregate behavior across users, not just individual sessions.
 - **Privacy controls:** Mobile apps often handle sensitive data. Look for [configurable masking](/docs/session-replay/privacy), PII detection, and compliance with GDPR and CCPA.
-- **Integration with analytics:** Replay is most powerful when connected to [funnels](/docs/product-analytics/funnels), retention, and event data so you can jump from a metric to the sessions behind it.
+- **Integration with analytics:** Replay is most powerful when connected to [funnels](/docs/product-analytics/funnels), [retention](/docs/product-analytics/retention), and event data so you can jump from a metric to the sessions behind it.
 - **Pricing model:** Most tools price by session volume. Check whether mobile replays are counted separately from web replays.
 
 </details>
@@ -646,7 +650,7 @@ All seven on this list have SDKs for both, alongside native iOS and Android. Two
 - **UXCam**: App logs, plus network requests in its native iOS and Android SDKs.
 - **Microsoft Clarity**: Neither.
 
-Contentsquare's mobile replay docs don't mention either.
+Contentsquare shows failed network requests (API errors) in mobile replays through Error Analysis, but its docs don't mention console logs.
 
 </details>
 
@@ -674,9 +678,9 @@ Contentsquare's mobile replay docs don't mention either.
 
 - **PostHog**: [Replay Vision](/replay-vision) runs AI scanners across recordings, and [the MCP](/mcp) lets a coding agent work with them.
 - **LogRocket**: Galileo AI summarizes sessions on the Pro and Enterprise plans, and paid plans include MCP access.
-- **UXCam**: Tara, its AI analyst, adds summaries to replays, and it launched its analytics MCP server in September 2026.
+- **UXCam**: Tara, its AI analyst, adds summaries to replays, and its analytics MCP server is in beta.
 - **Fullstory**: StoryAI session summaries on the Advanced and Enterprise plans.
-- **Microsoft Clarity**: Copilot summaries for app recordings.
+- **Microsoft Clarity**: Copilot, but its docs say session insights (recording summaries) aren't supported for mobile apps.
 - **Contentsquare**: Sense AI, from the Growth plan.
 
 </details>
