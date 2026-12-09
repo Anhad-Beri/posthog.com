@@ -1,0 +1,32 @@
+version: 1
+github_org: PostHog
+teams:
+    website:
+        slack: '#team-website'
+owners: [website]
+rules:
+    - match: '/contents/'
+      owners: null
+    - match:
+          - '/gatsby/'
+          - '/gatsby-*'
+          - '/plugins/'
+          - '/package.json'
+          - '/pnpm-lock.yaml'
+          - '/pnpm-workspace.yaml'
+          - '/patches/'
+          - '/src/context/App.tsx'
+          - '/src/components/AppWindow/'
+          - '/src/components/OS*/'
+          - '/src/components/UI/'
+          - '/src/components/RadixUI/'
+          - '/src/components/Layout/'
+          - '/src/components/TaskBarMenu/'
+          - '/src/components/Desktop/'
+          - '/.github/'
+          - '/.stamphog/'
+          - '/owners.yaml'
+          - '/AGENTS.md'
+      sensitive: true
+    - match: '/src/components/TaskBarMenu/menuData.tsx'
+      sensitive: false
